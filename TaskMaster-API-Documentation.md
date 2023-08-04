@@ -153,7 +153,7 @@ Request Body:
 ### Update User Location
 **Endpoint**: `/user/location`
 
-**Method**: `POST`
+**Method**: `PATCH`
 
 **Description**: _Updates user's location._
 
