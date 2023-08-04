@@ -52,6 +52,7 @@ The Todos model stores information about individual tasks created by users. Each
      "title": "string"
      "description": "string"
      "category": "categories"
+     "dueDate": "Date"
      "updatedAt": "Date"
      "createdAt": "Date"
 }
