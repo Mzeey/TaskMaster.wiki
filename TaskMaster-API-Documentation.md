@@ -101,16 +101,17 @@ Request Body:
 **Response**:
 ```
 {
-   "user":{
-     "firstName": "John",
-     "lastName": "Doe",
-     "username": "john_doe",
-     "email": "john.doe@example.com",
-     "otp": "your_otp",
-     "otp_expiry": "your_otp_expiry",
-     "verified": true,
-     "todos": []
-   }
+   "user": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "username": "john_doe_updated",
+    "email": "john.doe@example.com",
+    "longitude": 0.00000,
+    "latitude": 0.00000,
+    "verified": true,
+    "todos": [],
+    "categories": []
+  }
 }
 ```
 
@@ -139,10 +140,44 @@ Request Body:
     "lastName": "Doe",
     "username": "john_doe_updated",
     "email": "john.doe@example.com",
+    "longitude": 0.00000,
+    "latitude": 0.00000,
     "verified": true,
-    "otp": "your_otp",
-    "otp_expiry": "your_otp_expiry",
-    "todos": []
+    "todos": [],
+    "categories": []
+  }
+}
+
+```
+
+### Update User Location
+**Endpoint**: `/user/location`
+
+**Method**: `POST`
+
+**Description**: _Updates user's location._
+
+**Request Body**:
+```
+{
+  "longitude": 0.00000,
+  "latitude": 0.00000,
+}
+```
+
+**Response**:
+```
+{
+  "user": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "username": "john_doe_updated",
+    "email": "john.doe@example.com",
+    "longitude": 0.00000,
+    "latitude": 0.00000,
+    "verified": true,
+    "todos": [],
+    "categories": []
   }
 }
 
