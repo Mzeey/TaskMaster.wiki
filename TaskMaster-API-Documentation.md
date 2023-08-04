@@ -225,6 +225,7 @@ Request Body:
 **Response**:
 ```
 {
+  "signature": "jwt_signature"
   "message": "Password reset OTP sent successfully."
 }
 ```
