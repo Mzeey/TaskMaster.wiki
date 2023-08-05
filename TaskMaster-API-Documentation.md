@@ -250,3 +250,171 @@ Request Body:
   "message": "Password successfully reset."
 }
 ```
+
+## Todos
+### Create Task
+**Endpoint**: `/api/todos`
+
+**Method**: `POST`
+
+**Description**: _Create a new task in the user's todo list._
+
+**Request Body**:
+``` 
+{
+  "title": "Task Title",
+  "description": "Task description (optional)",
+  "dueDate": "2023-08-10T12:00:00.000Z",
+  "category": "{category} (optional)"
+}
+```
+**Response**:
+
+``` 
+{
+  "id": "task_id",
+  "title": "Task Title",
+  "description": "Task description (optional)",
+  "dueDate": "2023-08-10T12:00:00.000Z",
+  "category": "{cateogory}",
+  "completed": false
+}
+```
+
+### Update Task
+
+**Endpoint**: `/api/todos/:id`
+
+**Method**: `PATCH`
+
+**Description**: _Update an existing task in the user's todo list._
+
+**Request Parameters**:
+```
+:id - The ID of the task to be updated.
+```
+**Request Body:**
+```
+{
+  "title": "Updated Task Title",
+  "description": "Updated task description (optional)",
+  "dueDate": "2023-08-15T12:00:00.000Z (optional)",
+  "category": {category}
+}
+```
+**Response**:
+```
+{
+  "id": "task_id",
+  "title": "Updated Task Title",
+  "description": "Updated task description (optional)",
+  "dueDate": "2023-08-15T12:00:00.000Z (optional)",
+  "category": "Personal",
+  "completed": true
+}
+``` 
+
+### Delete Task
+**Endpoint**: `/api/todos/:id`
+
+**Method**: `DELETE`
+
+**Description**: _Delete a task from the user's todo list._
+
+**Request Parameters**:
+```
+:id - The ID of the task to be deleted.
+```
+**Response**:
+```
+{
+  "message": "Task deleted successfully."
+}
+```
+### Mark Task as Completed
+**Endpoint**: `/api/todos/:id/complete`
+
+**Method**: `PATCH`
+
+**Description**: _Mark a task as completed in the user's todo list._
+
+**Request Parameters**:
+```
+:id - The ID of the task to be marked as completed.
+```
+**Response**:
+```
+{
+  "id": "task_id",
+  "title": "Task Title",
+  "completed": true
+}
+```
+
+### Filter Tasks by Category
+**Endpoint**: `/api/todos?categoryId=category_id`
+
+**Method**: `GET`
+
+**Description**: _Get tasks filtered by category from the user's todo list._
+
+**Request Query Parameters**:
+```
+categoryId - The category's Id to filter tasks by.
+```
+**Response**:
+```
+{
+  "tasks": [
+    {
+      "id": "task_id_1",
+      "title": "Task Title 1",
+      "category": "Work",
+      "completed": false
+    },
+    {
+      "id": "task_id_2",
+      "title": "Task Title 2",
+      "category": "Work",
+      "completed": true
+    }
+  ]
+}
+```
+## Weather
+### Get Current Weather
+**Endpoint**: `/api/weather`
+**Method**: `GET`
+**Description**: _Get the current weather conditions based on the user's location._
+**Response**:
+```
+{
+  "temperature": 25,
+  "humidity": 60,
+  "weatherIcon": "https://example.com/weather/icons/sunny.png"
+}
+```
+### Get Weather Forecast
+**Endpoint**: `/api/weather/forecast`
+
+**Method**: `GET`
+
+Description: _Get the weather forecast for upcoming days based on the user's location._
+
+**Response**:
+```
+{
+  "forecast": [
+    {
+      "date": "2023-08-03",
+      "temperature": 28,
+      "weatherIcon": "https://example.com/weather/icons/partly-cloudy.png"
+    },
+    {
+      "date": "2023-08-04",
+      "temperature": 30,
+      "weatherIcon": "https://example.com/weather/icons/sunny.png"
+    }
+  ]
+}
+```
