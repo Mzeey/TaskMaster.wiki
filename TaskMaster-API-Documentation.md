@@ -251,6 +251,128 @@ Request Body:
 }
 ```
 
+## Categories
+### Create Category
+**Endpoint**: `/api/categories`
+
+**Method**: `POST`
+
+**Description**: _Create a new category for task organization._
+
+**Request Body**:
+```
+{
+  "title": "Category Title",
+  "description": "Category description (optional)"
+}
+```
+**Response**:
+```
+{
+  "id": "category_id",
+  "title": "Category Title",
+  "description": "Category description (optional)",
+  "default": false
+}
+```
+
+### Get All Categories
+**Endpoint**: `/api/categories`
+
+**Method**: `GET`
+
+**Description**: _Retrieve a list of all categories associated with the user._
+
+**Response**:
+```
+{
+  "categories": [
+    {
+      "id": "category_id_1",
+      "title": "Category Title 1",
+      "description": "Category description 1 (optional)",
+      "default": false
+    },
+    {
+      "id": "category_id_2",
+      "title": "Category Title 2",
+      "description": "Category description 2 (optional)",
+      "default": true
+    }
+    // More categories...
+  ]
+}
+```
+### Get Category by ID
+**Endpoint**: `/api/categories/:id`
+
+**Method**: `GET`
+
+**Description**: _Retrieve a specific category by its ID._
+
+**Request Parameters**:
+```
+:id - The ID of the category to be retrieved.
+```
+**Response**:
+```
+{
+  "id": "category_id",
+  "title": "Category Title",
+  "description": "Category description (optional)",
+  "default": false
+}
+```
+
+### Update Category
+**Endpoint**: `/api/categories/:id`
+
+**Method**: `PATCH`
+
+Description: _Update an existing category._
+
+**Request Parameters**:
+```
+:id - The ID of the category to be updated.
+```
+**Request Body**:
+```
+{
+  "title": "Updated Category Title",
+  "description": "Updated category description (optional)",
+  "default": false
+}
+```
+**Response**:
+```
+{
+  "id": "category_id",
+  "title": "Updated Category Title",
+  "description": "Updated category description (optional)",
+  "default": false
+}
+```
+
+### Delete Category
+**Endpoint**: `/api/categories/:id`
+
+**Method**: `DELETE`
+
+**Description**: _Delete a category from the user's list of categories._
+
+**Request Parameters**:
+
+```
+:id - The ID of the category to be deleted.
+```
+**Response**:
+
+```
+{
+  "message": "Category deleted successfully."
+}
+```
+
 ## Todos
 ### Create Task
 **Endpoint**: `/api/todos`
